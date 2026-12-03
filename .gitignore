@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rahasia
+.env
+
+# Data (hanya struktur folder yang di-commit)
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# dbt
+dbt/**/target/
+dbt/**/logs/
+dbt/**/dbt_packages/
+
+# Airflow
+airflow/logs/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

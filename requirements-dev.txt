@@ -1,0 +1,9 @@
+# Dependensi development lokal (ingestion, test, dbt, lint)
+requests==2.34.2
+python-dotenv==1.2.4
+psycopg[binary]==3.3.9
+pytest==9.2.0
+dbt-core==1.12.7
+dbt-postgres==1.11.0
+sqlfluff==4.5.0
+pip-audit==2.10.1
