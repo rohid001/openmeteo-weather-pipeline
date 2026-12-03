@@ -16,3 +16,16 @@ Angka per fase. Dipakai untuk README dan CV.
 | Manual steps to get data for 5 cities | 1 script run (sebelumnya: buka 5 halaman cuaca) |
 | pytest | 2 passed |
 | pip-audit | No known vulnerabilities found |
+
+## Fase 1 — Data contract (2026-12-03)
+
+| Metric | Value |
+|---|---|
+| Tables with documented grain and key | 12 (bronze 1, raw 1, staging 3, dim 3, fact 4) |
+| Data quality rules documented | 8 |
+| Contract tests (tests/test_contract.py) | 18 passed |
+| pytest total | 20 passed |
+| Fixture | tests/fixtures/open_meteo_forecast.json, 17.9 KB (from probe_20261202T132746Z.json) |
+| WMO codes in reference table | 29 |
+| Weather codes seen in sample | [0, 1, 2, 3, 45, 51, 53, 55, 80, 81, 95] |
+| Null precipitation_probability in sample | 0 / 360 |
