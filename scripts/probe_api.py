@@ -1,6 +1,6 @@
 """Probe Open-Meteo Forecast API untuk Fase 0.
 
-Satu request HTTP GET untuk 5 kota, cek struktur response, lalu cata 
+Satu request HTTP GET untuk 5 kota, cek struktur response, lalu catat 
 angka baseline (waktu respons, ukuran payload, jumlah record per run).
 """
 
@@ -110,16 +110,16 @@ def match_locations(locations, data):
         raise ValueError(f"Jumlah respons {len(data)} != jumlah lokasi {len(locations)}")
     matched = []
     for index, (loc, item) in enumerate(zip(locations, data)):
-        distance = [
+        distances = [
             haversine_km(other["latitude"], other["longitude"], item["latitude"], item["longitude"])
             for other in locations
         ]
-        nearest = distance.index(min(distance))
+        nearest = distances.index(min(distances))
         if nearest != index:
             raise ValueError(
                 f"Response ke-{index} paling dekat ke {locations[nearest]['city']}, bukan {loc['city']}"
             )
-        matched.append({**loc, "grid_distance_km": distance[index], "payload": item})
+        matched.append({**loc, "grid_distance_km": distances[index], "payload": item})
     return matched
 
 # ----------- Tahap C: simpan sampel dan catat baseline ------------
@@ -164,6 +164,3 @@ if __name__ == "__main__":
     print(f"Records per run       : {n_current} current + {n_hourly} hourly + {n_daily} daily = {n_current + n_hourly + n_daily}")
     print(f"Est. API weight/run   : {weight:.1f} calls -> {weight * 24:.0f} calls/day (limit 10000)")
     print(f"Sample saved          : {sample_path.relative_to(PROJECT_ROOT).as_posix()}")
-    
-    
-    

@@ -15,8 +15,7 @@ def test_five_unique_locations():
     assert len(set(ids)) == 5
     
 def test_coordinates_inside_java_island():
-    # Kotak batas kasar pulai Jawa: lintang -9 s.d. -5.5, bujur 105 s.d. 115
+    # Kotak batas kasar pulau Jawa: lintang -9 s.d. -5.5, bujur 105 s.d. 115
     for row in read_rows():
         assert -9.0 <= float(row["latitude"]) <= -5.5, row['city']
         assert 105.0 <= float(row["longitude"]) <= 115.0, row["city"]
-        
