@@ -1,0 +1,30 @@
+weather_code,description_en,description_id,category
+0,Clear sky,Cerah,clear
+1,Mainly clear,Cerah sebagian,clear
+2,Partly cloudy,Berawan sebagian,cloudy
+3,Overcast,Mendung,cloudy
+45,Fog,Kabut,fog
+48,Depositing rime fog,Kabut beku,fog
+51,Light drizzle,Gerimis ringan,drizzle
+53,Moderate drizzle,Gerimis sedang,drizzle
+55,Dense drizzle,Gerimis lebat,drizzle
+56,Light freezing drizzle,Gerimis beku ringan,drizzle
+57,Dense freezing drizzle,Gerimis beku lebat,drizzle
+61,Slight rain,Hujan ringan,rain
+63,Moderate rain,Hujan sedang,rain
+65,Heavy rain,Hujan lebat,rain
+66,Light freezing rain,Hujan beku ringan,rain
+67,Heavy freezing rain,Hujan beku lebat,rain
+71,Slight snowfall,Salju ringan,snow
+73,Moderate snowfall,Salju sedang,snow
+75,Heavy snowfall,Salju lebat,snow
+77,Snow grains,Butiran salju,snow
+80,Slight rain showers,Hujan lokal ringan,rain
+81,Moderate rain showers,Hujan lokal sedang,rain
+82,Violent rain showers,Hujan lokal sangat lebat,rain
+85,Slight snow showers,Hujan salju ringan,snow
+86,Heavy snow showers,Hujan salju lebat,snow
+95,Thunderstorm,Badai petir,thunderstorm
+96,Thunderstorm with slight hail,Badai petir dengan hujan es ringan,thunderstorm
+97,Heavy thunderstorm,Badai petir kuat,thunderstorm
+99,Thunderstorm with heavy hail,Badai petir dengan hujan es lebat,thunderstorm
