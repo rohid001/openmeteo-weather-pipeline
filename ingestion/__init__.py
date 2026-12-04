@@ -1,0 +1,1 @@
+"""Paket ingestion: extract dari Open-Meteo ke bronze, lalu load ke warehouse"""
