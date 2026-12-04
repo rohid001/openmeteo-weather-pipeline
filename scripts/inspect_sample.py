@@ -23,7 +23,7 @@ NON_NUMERIC = {"time", "interval", "sunrise", "sunset"}
 
 def latest_sample(samples_dir=SAMPLES_DIR):
     """Ambil file probe_*.json terbaru (nama file memuat timestamp UTC, jadi urut abjad =
-    urut wakut)."""
+    urut waktu)."""
     files = sorted(samples_dir.glob("probe_*.json"))
     if not files :
         raise SystemExit(f"Tidak ada probe_*.json di {samples_dir}; jalankan scripts/probe_api.py dulu")
@@ -34,7 +34,7 @@ def load_sample(path):
     return data if isinstance(data, list) else [data]
 
 def describe_structure(data):
-    """Tampilkan kunci tingkat ata, zona waktu, dan ukuran tiap blok."""
+    """Tampilkan kunci tingkat atas, zona waktu, dan ukuran tiap blok."""
     first = data[0]
     print(f"Locations       : {len(data)}")
     print(f"Top-level keys  : {', '.join(sorted(first))}")

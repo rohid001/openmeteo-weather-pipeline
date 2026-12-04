@@ -52,7 +52,7 @@ def locations():
 
 def test_one_item_per_location_in_order(sample, locations):
     assert len(sample) == len(locations)
-    for loc, item, in zip(locations, sample):
+    for loc, item in zip(locations, sample):
         d = distance_km(float(loc["latitude"]), float(loc["longitude"]), item["latitude"], item["longitude"])
         assert d <= MAX_GRID_DISTANCE_KM, loc["city"]
 
@@ -97,7 +97,7 @@ def test_daily_dates_and_sun_times(sample):
         ("current", "apparent_temperature", -20, 60, False),
         ("current", "relative_humidity_2m", 0, 100, False),
         ("current", "precipitation", 0, 500, False),
-        ("current", "wind_speed_10m", -10, 50, False),
+        ("current", "wind_speed_10m", 0, 300, False),
         ("hourly", "temperature_2m", -10, 50, False),
         ("hourly", "precipitation_probability", 0, 100, True),
         ("hourly", "precipitation", 0, 500, False),
@@ -119,7 +119,7 @@ def test_weather_codes_known(sample):
     known = {int(row["weather_code"]) for row in read_csv(WMO_FILE)}
     for item in sample:
         seen = set(as_list(item["current"]["weather_code"])) | set(item["hourly"]["weather_code"])
-        assert seen <= known, f"unknown code {sorted(seen - known)}"
+        assert seen <= known, f"unknown codes {sorted(seen - known)}"
 
 def test_wmo_codes_unique():
     codes = [row["weather_code"] for row in read_csv(WMO_FILE)]
