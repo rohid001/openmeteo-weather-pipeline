@@ -29,3 +29,16 @@ Angka per fase. Dipakai untuk README dan CV.
 | WMO codes in reference table | 29 |
 | Weather codes seen in sample | [0, 1, 2, 3, 45, 51, 53, 55, 80, 81, 95] |
 | Null precipitation_probability in sample | 0 / 360 |
+
+## Fase 2 — Extract & bronze (2026-12-04)
+
+| Metric | Value |
+|---|---|
+| HTTP requests per run | 1 (retry max 3 for 429/5xx, backoff 0 s, 4 s, 8 s) |
+| Response size | 18.4 KB |
+| Bronze file per run (gzip) | 3.0 KB |
+| Bronze per day (24 runs, estimate) | 72 KB |
+| Records per run | 5 current + 360 hourly + 15 daily = 380 |
+| Contract checks at extract | item count, required variables, array lengths, UTC offset, location order |
+| pytest total | 33 passed (13 new in tests/test_extract.py) |
+| Network needed for tests | none (local fake API + real fixture) |
