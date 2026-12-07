@@ -1,7 +1,7 @@
 """Koneksi ke warehouse PostgreSQL dari environment variable.
 
 lokal: nilai dari .env (dibaca saat ingestion.config di-import).
-Cloud (Fase 7b): nilai dari GitHub Secrets, dengan WAREHOSE_SSLMODE=require.
+Cloud (Fase 7b): nilai dari GitHub Secrets, dengan WAREHOUSE_SSLMODE=require.
 """
 
 import os
@@ -29,6 +29,6 @@ def get_conninfo():
     )
     
 def connect():
-    """Koneksi baru (autocommit mati: perubahan disimpan saat blok 'with' selesai tanap 
+    """Koneksi baru (autocommit mati: perubahan disimpan saat blok 'with' selesai tanpa 
     error)."""
     return psycopg.connect(get_conninfo())

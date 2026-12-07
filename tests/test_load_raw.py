@@ -19,7 +19,7 @@ from ingestion import extract, load_raw, warehouse
 
 FIXTURE_FILE = Path(__file__).resolve().parent / "fixtures" / "open_meteo_forecast.json"
 T_10_05 = datetime(2026, 12, 4, 3, 5, 0, tzinfo=timezone.utc)   # 10:05 WIB
-T_10_40 = datetime(2026, 12, 4, 3, 40, 0, tzinfo=timezone.utc)  # 10:40 WIB, jam terikan sama
+T_10_40 = datetime(2026, 12, 4, 3, 40, 0, tzinfo=timezone.utc)  # 10:40 WIB, jam tarikan sama
 T_11_05 = datetime(2026, 12, 4, 4, 5, 0, tzinfo=timezone.utc)   # 11:05 WIB, jam tarikan berikutnya
 
 @pytest.fixture

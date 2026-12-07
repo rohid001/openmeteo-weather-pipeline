@@ -4,7 +4,7 @@
 Jalankan dari root project:
     python -m ingestion.load_raw            # file bronze terbaru
     python -m ingestion.load_raw --replay   # semua file bronze, urut nama
-    python -m ingestion.load_raw PATH       # saty file tertentu
+    python -m ingestion.load_raw PATH       # satu file tertentu
 """
 
 import argparse
@@ -118,7 +118,7 @@ def upsert_rows(conn, rows, schema=RAW_SCHEMA):
     return {"inserted": inserted, "updated": updated, "unchanged": len(rows) - inserted - updated}
 
 def source_name(path, bronze_dir):
-    """Path relatif terhadap folder brozne(dengan '/'), atau nama file bila di luar folder itu."""
+    """Path relatif terhadap folder bronze(dengan '/'), atau nama file bila di luar folder itu."""
     try:
         return Path(path).resolve().relative_to(Path(bronze_dir).resolve()).as_posix()
     except ValueError:

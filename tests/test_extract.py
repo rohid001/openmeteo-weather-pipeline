@@ -63,7 +63,7 @@ def test_validate_maps_real_fixture(sample, locations):
     assert extract.validate_response(sample, locations) == [1, 2, 3, 4, 5]
     
 @pytest.mark.parametrize(
-    "break_response, massage",
+    "break_response, message",
     [
         (lambda d: d.pop(), "expected 5 items, got 4"),
         (lambda d: d.reverse(), "nearest to Malang"),
@@ -74,10 +74,10 @@ def test_validate_maps_real_fixture(sample, locations):
     ids=["missing-item", "reversed-order", "missing-variable", "short-array", "wrong-offset"],
 )
 
-def test_validate_rejects_broken_response(sample, locations, break_response, massage):
+def test_validate_rejects_broken_response(sample, locations, break_response, message):
     broken = copy.deepcopy(sample)
     break_response(broken)
-    with pytest.raises(extract.ContractError, match=massage):
+    with pytest.raises(extract.ContractError, match=message):
         extract.validate_response(broken, locations)
         
 def test_bronze_path_uses_utc_date(tmp_path):

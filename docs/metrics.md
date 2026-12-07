@@ -43,7 +43,7 @@ Angka per fase. Dipakai untuk README dan CV.
 | pytest total | 33 passed (13 new in tests/test_extract.py) |
 | Network needed for tests | none (local fake API + real fixture) |
 
-## Fase 3 — Load raw (2026-12-05)
+## Fase 3 — Load raw (2026-12-07)
 
 | Metric | Value |
 |---|---|
