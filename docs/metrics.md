@@ -42,3 +42,16 @@ Angka per fase. Dipakai untuk README dan CV.
 | Contract checks at extract | item count, required variables, array lengths, UTC offset, location order |
 | pytest total | 33 passed (13 new in tests/test_extract.py) |
 | Network needed for tests | none (local fake API + real fixture) |
+
+## Fase 3 — Load raw (2026-12-05)
+
+| Metric | Value |
+|---|---|
+| Rows per bronze file | 5 (1 per location) |
+| Load time per file | 325.3946 ms |
+| Reload same file | inserted=0 updated=0 unchanged=5 |
+| Newer run, same hour | inserted=0 updated=5 unchanged=0 |
+| Older run after newer | unchanged=5 (newer payload kept) |
+| Replay forward vs reverse | identical rows |
+| raw.open_meteo_responses after replay | 10 rows, 2 fetch hour(s) |
+| pytest total | 43 passed (10 new; 7 need the warehouse) |
