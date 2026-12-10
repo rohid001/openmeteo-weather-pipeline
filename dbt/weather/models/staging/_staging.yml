@@ -1,0 +1,50 @@
+models:
+  - name: stg_current_weather
+    description: Cuaca saat ini per lokasi per jam tarikan (data 15 menitan dari model cuaca).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [location_id, fetched_hour]
+    
+    columns:
+      - name: location_id
+        data_tests: [not_null]
+      - name: fetched_hour
+        data_tests: [not_null]
+      - name: observed_at_local
+        description: Waktu data current (WIB, tanpa offset).
+        data_tests: [not_null]
+      - name: temperature_2m
+        data_tests: [not_null]
+  
+  - name: stg_hourly_forecasts
+    description: Ramalan per jam, 72 jam mulai 00:00 hari tarikan, per lokasi per jam tarikan.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [location_id, fetched_hour, forecast_time_local]
+    
+    columns:
+      - name: forecast_time_local
+        data_tests: [not_null]
+      - name: lead_hours
+        description: Selisih jam antara forecast_time_local dan jam tarikan (WIB); negatif untuk jam yang sudah lewat.
+      - name: temperature_2m
+        data_tests: [not_null]
+      - name: weather_code
+        data_tests: [not_null]
+
+  - name: stg_daily_forecasts
+    description: Ramalan harian (3 hari) per lokasi per jam tarikan.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [location_id, fetched_hour, forecast_date]
+    
+    columns:
+      - name: forecast_date
+        data_tests: [not_null]
+      - name: temperature_2m_max
+        data_tests: [not_null]
+      - name: sunrise_local
+        data_tests: [not_null]
