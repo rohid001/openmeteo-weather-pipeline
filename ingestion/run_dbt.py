@@ -20,9 +20,10 @@ DBT_PROJECT_DIR = config.PROJECT_ROOT / "dbt" / "weather"
 
 def run_dbt(args):
     """Jalankan perintah dbt (list argumen); kembalikan exit code 0 bila sukses."""
-    # setdefault: nilai yang sudah diset dari luar (misalnya di CI) tidak ditimpa
-    os.environ.setdefault("DBT_PROJECT_DIR", str(DBT_PROJECT_DIR))
-    os.environ.setdefault("DBT_PROFILES_DIR", str(DBT_PROJECT_DIR))
+    # Selalu pakai project dan profiles.yml milik repo ini, walaupun di PC
+    # sudah ada DBT_PROFILES_DIR dari project dbt lain (misalnya ~/.dbt)
+    os.environ["DBT_PROJECT_DIR"] = str(DBT_PROJECT_DIR)
+    os.environ["DBT_PROFILES_DIR"] = str(DBT_PROJECT_DIR)
     
     from dbt.cli.main import dbtRunner # import di sini agar env var di atas sudah terisi
     

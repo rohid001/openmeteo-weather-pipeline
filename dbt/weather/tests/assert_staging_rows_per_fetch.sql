@@ -8,7 +8,7 @@ with row_counts as (
 
     union all
 
-    select 'stg_hourly_forecast', fetched_hour, count(*), 360
+    select 'stg_hourly_forecasts', fetched_hour, count(*), 360
     from {{ ref('stg_hourly_forecasts') }}
     group by fetched_hour
 

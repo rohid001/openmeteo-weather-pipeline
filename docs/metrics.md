@@ -64,6 +64,6 @@ Angka per fase. Dipakai untuk README dan CV.
 | Rows per fetch hour | current 5, hourly 360, daily 15 |
 | Staging rows now | current 10, hourly 720, daily 30 (2 fetch hours) |
 | Position check (latest fetch hour) | 1800 values, 0 mismatches |
-| dbt build (wall time) | 3.571835 s |
+| dbt build (wall time) | 3.6 s |
 | Sabotage: array index off by one | 2 data tests fail (not_null temperature_2m, weather_code) |
 | pytest total | 43 passed (unchanged) |
