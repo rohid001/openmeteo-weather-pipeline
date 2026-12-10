@@ -1,0 +1,7 @@
+sources:
+  - name: raw
+    description: Tabel raw yang diisi ingestion/load_raw.py (1 baris per lokasi per jam tarikan).
+    schema: raw
+    tables:
+      - name: open_meteo_responses
+        description: Respons Open-Meteo per lokasi dalam kolom payload (JSONB).

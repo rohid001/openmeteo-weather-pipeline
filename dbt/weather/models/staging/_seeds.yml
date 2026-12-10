@@ -1,0 +1,12 @@
+seeds:
+  - name: locations
+    description: 5 kota (sumber sama dengan config/locations.csv yang dipakai Python).
+    columns:
+      - name: location_id
+        data_tests: [unique, not_null]
+
+  - name: wmo_weather_codes
+    description: Kode cuaca WMO dengan label Inggris/Indonesia dan kategori.
+    columns:
+      - name: weather_code
+        data_tests: [unique, not_null]
