@@ -35,6 +35,7 @@ Version 1.0 · 2026-12-03 · enforced by `tests/test_contract.py` (source) and d
 | Silver | `staging.stg_current_weather` | location × fetch hour | `(location_id, fetched_hour)` | view over raw |
 | Silver | `staging.stg_hourly_forecasts` | location × fetch hour × forecast hour | `(location_id, fetched_hour, forecast_time_local)` | view, unnest `hourly` arrays by position |
 | Silver | `staging.stg_daily_forecasts` | location × fetch hour × forecast date | `(location_id, fetched_hour, forecast_date)` | view, unnest `daily` arrays by position |
+| Silver | `staging.locations`, `staging.wmo_weather_codes` | location / WMO code | `location_id` / `weather_code` | dbt seed from `config/` (same files as Python) |
 | Gold | `marts.dim_locations` | location | `location_id` | table from seed |
 | Gold | `marts.dim_weather_codes` | WMO code | `weather_code` | table from seed |
 | Gold | `marts.dim_date` | calendar date | `date_day` | table |

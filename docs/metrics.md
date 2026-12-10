@@ -55,3 +55,15 @@ Angka per fase. Dipakai untuk README dan CV.
 | Replay forward vs reverse | identical rows |
 | raw.open_meteo_responses after replay | 10 rows, 2 fetch hour(s) |
 | pytest total | 43 passed (10 new; 7 need the warehouse) |
+
+## Fase 4 — dbt staging (2026-12-10)
+
+| Metric | Value |
+|---|---|
+| dbt objects | 1 source, 2 seeds, 3 staging views, 18 data tests |
+| Rows per fetch hour | current 5, hourly 360, daily 15 |
+| Staging rows now | current 10, hourly 720, daily 30 (2 fetch hours) |
+| Position check (latest fetch hour) | 1800 values, 0 mismatches |
+| dbt build (wall time) | 3.571835 s |
+| Sabotage: array index off by one | 2 data tests fail (not_null temperature_2m, weather_code) |
+| pytest total | 43 passed (unchanged) |

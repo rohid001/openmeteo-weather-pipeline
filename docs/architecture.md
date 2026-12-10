@@ -14,6 +14,7 @@ Bronze: data/bronze/open_meteo/ingest_date=YYYY-MM-DD/run_<ts>.json.gz   (immuta
 PostgreSQL warehouse
    ├── raw       open_meteo_responses (JSONB payload + metadata)
    ├── staging   stg_current_weather, stg_hourly_forecasts, stg_daily_forecasts (dbt views, unnest arrays)
+   │             locations, wmo_weather_codes (dbt seeds from config/)
    └── marts     dim_locations, dim_weather_codes, dim_date,
                  fact_current_weather, fact_hourly_forecasts,
                  fact_hourly_forecast_snapshots, fact_daily_forecasts,
