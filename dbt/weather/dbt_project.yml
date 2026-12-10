@@ -1,0 +1,39 @@
+# Project dbt untuk warehouse cuaca: seed (config/), staging (view), marts (Fase 5)
+name: weather
+version: "1.0.0"
+profile: weather
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+# Seed dibaca langsung dari folder config/ di root repo (sumber tunggal untuk Python dan dbt)
+seed-paths: ["../../config"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  timezone: "Asia/Jakarta"
+
+models:
+  weather:
+    staging:
+      +schema: staging
+      +materialized: view
+
+seeds:
+  weather:
+    +schema: staging
+    locations:
+      +column_types:
+        location_id: smallint
+        city: text
+        province: text
+        latitude: double precision
+        longitude: double precision
+    wmo_weather_codes:
+      +column_types:
+        weather_code: smallint
+        description_en: text
+        description_id: text
+        category: text
