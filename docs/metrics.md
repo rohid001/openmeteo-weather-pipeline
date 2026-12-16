@@ -68,7 +68,7 @@ Angka per fase. Dipakai untuk README dan CV.
 | Sabotage: array index off by one | 2 data tests fail (not_null temperature_2m, weather_code) |
 | pytest total | 43 passed (unchanged) |
 
-## Fase 5 — dbt marts (2026-12-..)
+## Fase 5 — dbt marts (2026-12-16)
 
 | Metric | Value |
 |---|---|

@@ -16,7 +16,7 @@ select
     to_char(date_day, 'FMMonth')                        as month_name_en,
     extract(day from date_day)::smallint                as day_of_month,
     extract(isodow from date_day)::smallint             as day_of_week, -- 1 = Senin, 7 = Minggu
-    to_char(date_day, 'FMday')                          as day_name_en,
+    to_char(date_day, 'FMDay')                          as day_name_en,
     (array['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'])[extract(isodow from date_day)::integer]            as day_name_id,
     extract(isodow from date_day) in (6, 7)             as is_weekend
 from days
