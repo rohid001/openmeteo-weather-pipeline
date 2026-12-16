@@ -67,3 +67,16 @@ Angka per fase. Dipakai untuk README dan CV.
 | dbt build (wall time) | 3.6 s |
 | Sabotage: array index off by one | 2 data tests fail (not_null temperature_2m, weather_code) |
 | pytest total | 43 passed (unchanged) |
+
+## Fase 5 — dbt marts (2026-12-..)
+
+| Metric | Value |
+|---|---|
+| dbt objects | 3 dims, 4 incremental facts, 50 data tests (32 new) |
+| Rows after first build | current 10, snapshots 620, hourly 600, daily 25 |
+| Rebuild without new raw rows | MERGE 0 on all 4 facts |
+| New fetch hour | MERGE current 5, snapshots 315, hourly 360, daily 15 |
+| Late-arriving older run (5 Dec after 7 Dec) | Dec 7 keeps the 15:00 issue; snapshots +335 |
+| Incremental vs full refresh | 7/7 tables identical (fingerprint, 2 demos) |
+| dbt build (wall time) | 4.66 s |
+| pytest total | 43 passed (unchanged) |

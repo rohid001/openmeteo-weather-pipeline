@@ -64,6 +64,7 @@ Version 1.0 · 2026-12-03 · enforced by `tests/test_contract.py` (source) and d
 - Load: upsert on `(location_id, fetched_hour)`. Re-running inside the same hour keeps the newest payload; a run in a later hour is a new snapshot.
 - Replay: loading every bronze file again, in any order, yields the same raw table (newest-wins rule).
 - Gold: incremental models merge on the keys in section 4; a full refresh gives the same rows as incremental runs.
+- Gold watermark: an incremental run picks raw rows with `loaded_at` newer than the newest `source_loaded_at` in the fact, then recomputes the affected keys from **all** issues, so a late-arriving older run never overwrites a newer issue.
 
 ## 7. Data quality rules
 
