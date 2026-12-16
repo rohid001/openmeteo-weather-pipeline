@@ -9,6 +9,7 @@ select
     location_id,
     fetched_hour,
     ingested_at,
+    loaded_at,
     run_id,
     (payload -> 'current' ->> 'time')::timestamp                as observed_at_local,
     (payload -> 'current' ->> 'interval')::integer              as interval_seconds,

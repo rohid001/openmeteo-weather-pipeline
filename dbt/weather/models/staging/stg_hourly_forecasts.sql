@@ -13,6 +13,7 @@ unnested as (
         source.location_id,
         source.fetched_hour,
         source.ingested_at,
+        source.loaded_at,
         source.payload -> 'hourly'              as hourly,
         hour_slot.forecast_time,
         (hour_slot.position - 1)::integer       as array_index -- ordinality mulai 1, indeks JSON mulai 0
@@ -26,6 +27,7 @@ select
     location_id,
     fetched_hour,
     ingested_at,
+    loaded_at,
     forecast_time::timestamp as forecast_time_local,
     (
         extract(epoch from forecast_time::timestamp - (fetched_hour at time zone '{{ var("timezone") }}')) / 3600
