@@ -1,0 +1,132 @@
+models:
+  - name: dim_locations
+    description: Dimensi kota (5 baris), dari seed locations.
+    columns:
+      - name: location_id
+        data_tests: [unique, not_null]
+
+  - name: dim_weather_codes
+    description: Dimensi kode cuaca WMO (29 baris), dari seed wmo_weather_codes.
+    columns:
+      - name: weather_code
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: Dimensi tanggal dari var date_start sampai date_end.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: fact_current_weather
+    description: Cuaca saat ini per lokasi per waktu observasi; jam tarikan terbaru menang.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [location_id, observed_at_local]
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_id
+      - name: observed_at_local
+        data_tests: [not_null]
+      - name: observed_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: weather_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_weather_codes')
+                field: weather_code
+      - name: source_loaded_at
+        description: loaded_at terbaru dari semua baris raw untuk kunci ini; watermark incremental.
+
+  - name: fact_hourly_forecast_snapshots
+    description: Riwayat ramalan per jam; setiap jam tarikan menyimpan ramalannya untuk jam yang belum lewat.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [location_id, forecast_time_local, issued_hour]
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_id
+      - name: forecast_time_local
+        data_tests: [not_null]
+      - name: issued_hour
+        description: Jam tarikan yang mengeluarkan ramalan ini (= fetched_hour di raw).
+        data_tests: [not_null]
+      - name: forecast_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: weather_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_weather_codes')
+                field: weather_code
+  
+  - name: fact_hourly_forecasts
+    description: Ramalan per jam terbaru (semua 72 jam dari tiap tarikan); jam tarikan terbaru menang.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [location_id, forecast_time_local]
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_id
+      - name: forecast_time_local
+        data_tests: [not_null]
+      - name: forecast_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: weather_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_weather_codes')
+                field: weather_code
+    
+  - name: fact_daily_forecasts
+    description: Ramalan harian terbaru per lokasi per tanggal; jam tarikan terbaru menang.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [location_id, forecast_date]
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_id
+      - name: forecast_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
