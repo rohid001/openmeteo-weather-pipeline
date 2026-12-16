@@ -14,12 +14,18 @@ flags:
 
 vars:
   timezone: "Asia/Jakarta"
+  # Rentang tabel dim_date; perpanjang date_end sebelum tanggalnya terlewati
+  date_start: "2026-12-01"
+  date_end: "2027-12-31"
 
 models:
   weather:
     staging:
       +schema: staging
       +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
 
 seeds:
   weather:
