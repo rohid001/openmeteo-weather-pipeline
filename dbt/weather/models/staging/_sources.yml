@@ -5,3 +5,9 @@ sources:
     tables:
       - name: open_meteo_responses
         description: Respons Open-Meteo per lokasi dalam kolom payload (JSONB).
+        config:
+          # dbt source freshnes: bandingkan ingested_at terbaru dengan waktu sekarang
+          loaded_at_field: ingested_at
+          freshness:
+            warn_after: {count: 2, period: hour}
+            error_after: {count: 6, period: hour}
