@@ -15,7 +15,35 @@ models:
         description: Waktu data current (WIB, tanpa offset).
         data_tests: [not_null]
       - name: temperature_2m
-        data_tests: [not_null]
+        data_tests: 
+          - not_null
+          - accepted_range:
+              arguments:
+                min_value: -10
+                max_value: 50
+      - name: apparent_temperature
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: -20
+                max_value: 60
+      - name: relative_humidity_2m
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: precipitation
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: 0
+      - name: wind_speed_10m
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 300
   
   - name: stg_hourly_forecasts
     description: Ramalan per jam, 72 jam mulai 00:00 hari tarikan, per lokasi per jam tarikan.
@@ -30,7 +58,24 @@ models:
       - name: lead_hours
         description: Selisih jam antara forecast_time_local dan jam tarikan (WIB); negatif untuk jam yang sudah lewat.
       - name: temperature_2m
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments:
+                min_value: -10
+                max_value: 50
+      - name: precipitation_probability
+        description: Peluang hujan dalam persen; boleh null untuk sebagian jam.
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: precipitation
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: 0
       - name: weather_code
         data_tests: [not_null]
 
@@ -44,7 +89,23 @@ models:
     columns:
       - name: forecast_date
         data_tests: [not_null]
+      - name: temperature_2m_min
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: -10
+                max_value: 50
       - name: temperature_2m_max
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments:
+                min_value: -10
+                max_value: 50
+      - name: precipitation_sum
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: 0
       - name: sunrise_local
         data_tests: [not_null]
