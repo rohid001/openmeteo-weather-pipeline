@@ -89,5 +89,5 @@ Angka per fase. Dipakai untuk README dan CV.
 | Tests by severity | 62 error, 1 warn |
 | dbt build | PASS=74 WARN=1 (23 missing fetch hours until Fase 7) |
 | Corrupted value (current temperature 99 °C) | accepted_range FAIL 1; fact_current_weather SKIP |
-| Source freshness | 1 before extract; PASS right after extract + load |
+| Source freshness | ERROR STALE with 2-minute threshold (exit 1); PASS with 2 h / 6 h after extract + load |
 | pytest total | 51 passed (8 new for dq_report) |

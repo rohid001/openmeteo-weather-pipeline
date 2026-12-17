@@ -56,7 +56,7 @@ def test_exit_code_fails_only_on_fail_or_error(status, expected):
 def test_markdown_lists_problems(mixed_results):
     markdown = dq_report.format_markdown(mixed_results)
     
-    assert "| test | warn | 1" in markdown
+    assert "| test | warn | 1 |" in markdown
     assert "| assert_recent_fetch_hours_complete | warn | 24 |" in markdown
     
 def test_load_run_results_reads_file_and_reports_missing(tmp_path, mixed_results):
