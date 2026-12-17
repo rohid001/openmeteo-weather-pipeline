@@ -80,3 +80,14 @@ Angka per fase. Dipakai untuk README dan CV.
 | Incremental vs full refresh | 7/7 tables identical (fingerprint, 2 demos) |
 | dbt build (wall time) | 4.66 s |
 | pytest total | 43 passed (unchanged) |
+
+## Fase 6 — Data quality (2026-12-17)
+
+| Metric | Value |
+|---|---|
+| dbt data tests | 63 (13 new: 11 accepted_range, 2 singular) |
+| Tests by severity | 62 error, 1 warn |
+| dbt build | PASS=74 WARN=1 (23 missing fetch hours until Fase 7) |
+| Corrupted value (current temperature 99 °C) | accepted_range FAIL 1; fact_current_weather SKIP |
+| Source freshness | 1 before extract; PASS right after extract + load |
+| pytest total | 51 passed (8 new for dq_report) |

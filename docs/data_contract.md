@@ -78,6 +78,7 @@ Version 1.0 · 2026-12-03 · enforced by `tests/test_contract.py` (source) and d
 | Precipitation ≥ 0 mm; wind speed ≥ 0 km/h | current, hourly, daily | error |
 | `temperature_2m_min` ≤ `temperature_2m_max`; `sunrise` < `sunset` on the same date | daily | error |
 | Newest `ingested_at` younger than 2 h | raw | warn (error after 6 h) |
+| Every completed hour of the last 24 h has a fetch | raw | warn |
 
 ## 8. Change policy
 
